@@ -1,0 +1,147 @@
+{
+  "version": "1.0.0",
+  "panel": {
+    "host": "127.0.0.1",
+    "port": 18790,
+    "display_timezone": "Asia/Shanghai",
+    "refresh_interval_seconds": 720,
+    "conflict_threshold_minutes": 60,
+    "unconfirmed_grace_minutes": 15,
+    "confirmed_highlight_minutes": 30,
+    "exclude_5h_windows": true
+  },
+  "excluded_keywords": [],
+  "account_aliases": {},
+  "max_post_age_hours": 72,
+  "request_timeout_seconds": 15,
+  "request_delay_seconds": 1.2,
+  "local_sources": {
+    "magpie_bin": "auto",
+    "agy_bin": "auto",
+    "magpie_providers": [
+      "codex",
+      "cursor",
+      "gemini-browser"
+    ],
+    "magpie_crosscheck_agents": [
+      "gemini-web"
+    ],
+    "antigravity_auto_default_home": true,
+    "antigravity_accounts": []
+  },
+  "community_trackers": [
+    {
+      "id": "nextreset-codex",
+      "name": "NextReset Community API (Codex)",
+      "kind": "nextreset_json",
+      "agent": "Codex",
+      "url": "https://nextreset.org/api/v1/events.json",
+      "fallback_url": "https://raw.githubusercontent.com/Ibunao/codex-reset-data/main/data/events.json",
+      "priority": 2
+    },
+    {
+      "id": "resetbeacon-codex",
+      "name": "ResetBeacon Community API (Codex)",
+      "kind": "resetbeacon_json",
+      "agent": "Codex",
+      "url": "https://resetbeacon.com/api/history",
+      "priority": 2
+    },
+    {
+      "id": "agyresets-status",
+      "name": "AGYResets Status & Watch API (Antigravity)",
+      "kind": "agyresets_json",
+      "agent": "Antigravity",
+      "url": "https://agyresets.com/api/v1/status",
+      "priority": 2
+    },
+    {
+      "id": "resetgemini-rss",
+      "name": "ResetGemini RSS (Antigravity/Gemini)",
+      "kind": "tracker_rss",
+      "agent": "Antigravity",
+      "url": "https://resetgemini.com/rss.xml",
+      "priority": 2
+    },
+    {
+      "id": "tsalon-whenreset-rss",
+      "name": "T Salon AI Reset Radar RSS",
+      "kind": "tracker_rss",
+      "agent": "Codex",
+      "url": "https://tsalon.tech/whenreset/rss.xml",
+      "priority": 2
+    }
+  ],
+  "official_status_rss": [
+    {
+      "id": "openai-status-rss",
+      "name": "OpenAI Status RSS",
+      "agent": "Codex",
+      "url": "https://status.openai.com/history.rss"
+    }
+  ],
+  "official_x_accounts": [
+    {
+      "handle": "thsottiaux",
+      "name": "Tibo (OpenAI Codex Lead)",
+      "agent": "Codex",
+      "default_tz": "PT",
+      "credibility": "high",
+      "role": "lead"
+    },
+    {
+      "handle": "_mohansolo",
+      "name": "Varun Mohan (Antigravity Lead)",
+      "agent": "Antigravity",
+      "default_tz": "PT",
+      "credibility": "high",
+      "role": "lead"
+    },
+    {
+      "handle": "build",
+      "name": "Grok Build / Cursor Official",
+      "agent": "Cursor",
+      "default_tz": "PT",
+      "credibility": "high",
+      "role": "official"
+    },
+    {
+      "handle": "GeminiApp",
+      "name": "Google Gemini Official",
+      "agent": "Gemini Web",
+      "default_tz": "PT",
+      "credibility": "high",
+      "role": "official"
+    },
+    {
+      "handle": "xai",
+      "name": "xAI Official",
+      "agent": "Grok Bot",
+      "default_tz": "PT",
+      "credibility": "high",
+      "role": "official"
+    }
+  ],
+  "google_news_queries": [
+    {
+      "agent": "Codex",
+      "query": "site:x.com (thsottiaux OR Codex) (reset OR quota OR refresh)"
+    },
+    {
+      "agent": "Antigravity",
+      "query": "site:x.com (_mohansolo OR Antigravity OR AGY) (reset OR quota OR refresh)"
+    },
+    {
+      "agent": "Gemini Web",
+      "query": "site:x.com (GeminiApp OR \"Gemini Web\") (reset OR quota OR refresh)"
+    },
+    {
+      "agent": "Cursor",
+      "query": "site:x.com (cursor OR \"grok build\") (reset OR quota OR limit)"
+    },
+    {
+      "agent": "Grok Bot",
+      "query": "site:x.com (\"Grok Bot\" OR Grok OR xAI) (reset OR quota OR refresh)"
+    }
+  ]
+}

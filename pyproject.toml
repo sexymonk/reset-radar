@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reset-radar"
+version = "1.0.0"
+description = "Minimalist local AI subscription quota & PM reset announcement monitor with a native macOS Menu Bar app and Web UI."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+  "httpx>=0.25.0",
+]
+
+[project.scripts]
+reset-radar = "reset_radar.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["reset_radar*"]
+
+[tool.setuptools.package-data]
+reset_radar = ["static/*.html"]

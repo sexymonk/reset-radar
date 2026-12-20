@@ -1,0 +1,25 @@
+# Personal local config & runtime state (never commit)
+config.json
+state/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.jsonl
+*.log
+*.lock
+
+# Python & build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# macOS artifacts
+.DS_Store
+*.app/
+*.icns
+*.iconset/
